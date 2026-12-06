@@ -1,0 +1,15 @@
+version: 3
+files:
+  - pattern: .github/workflows/*.yml
+  - pattern: .github/workflows/*.yaml
+  - pattern: github/workflows/*.yml
+  - pattern: github/workflows/*.yaml
+
+# These first-party actions intentionally run from their default branch.
+ignore_actions:
+  - name: ChrisCarini/gh-test-ij-release-update-action
+    ref: main
+  - name: ChrisCarini/intellij-platform-plugin-verifier-action
+    ref: main
+  - name: ChrisCarini/repo-file-sync-action
+    ref: main
