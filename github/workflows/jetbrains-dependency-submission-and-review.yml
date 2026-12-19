@@ -11,14 +11,14 @@ permissions:
 
 jobs:
   dependency-submission-and-review:
-    
+
     # 2026-05-15 - DISABLE WORKFLOW: This workflow consistently fails because the IntelliJ Platform currently brings in two
-    #                                bad versions of `com.fasterxml.jackson.core:jackson-core` and one bad version of 
-    #                                `io.undertow:undertow-core`, which causes the workflow to fail and give a bad signal 
+    #                                bad versions of `com.fasterxml.jackson.core:jackson-core` and one bad version of
+    #                                `io.undertow:undertow-core`, which causes the workflow to fail and give a bad signal
     #                                during CI. I suspect that these dependencies need to be bumped in either (a) IntelliJ
     #                                platform, (b) the IntelliJ Gradle plugin, (c) both.
     if: false
-    
+
     runs-on: ubuntu-latest
     steps:
       # Check out current repository
@@ -28,15 +28,15 @@ jobs:
 
       # Setup Java
       - name: Setup Java
-        uses: actions/setup-java@de7274f081f381c8f8158605e0321c36c376e2e6 # v6.0.1
+        uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         timeout-minutes: 5
         with:
           distribution: zulu
-          java-version: 21
+          java-version: 25
 
       # Generate and submit dependency graph
       - name: Generate and submit dependency graph
-        uses: gradle/actions/dependency-submission@9c971963bec38e04b3d30dcc455b5382be2fdbfb # v6.3.0
+        uses: gradle/actions/dependency-submission@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
         with:
           # Reducing storage costs for saved dependency graph artifacts (store for 1 day instead of 30 days)
           # See: https://github.com/gradle/actions/blob/main/docs/dependency-submission.md#reducing-storage-costs-for-saved-dependency-graph-artifacts
@@ -52,4 +52,4 @@ jobs:
       # Dependency Review (on PR only)
       - name: Dependency Review
         if: github.event_name == 'pull_request'
-        uses: actions/dependency-review-action@a1d282b36b6f3519aa1f3fc636f609c47dddb294 # v5.0.0
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
